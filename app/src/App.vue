@@ -1,17 +1,11 @@
-<script>
+<script setup lang="ts">
 import TheNavbar from './components/TheNavbar.vue'
 import TheFooter from './components/TheFooter.vue'
 
-export default {
-  components: {
-    TheNavbar,
-    TheFooter,
-  },
-}
 </script>
 
 <template>
-  <TheNavbar />
+  <TheNavbar :tagline="'Your Tagline Here'"/>
   <RouterView />
   <TheFooter />
 </template>

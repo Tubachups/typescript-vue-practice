@@ -1,31 +1,31 @@
-<script>
-export default {
-  props: {
-    restaurant: {
-      type: Object,
-      required: true,
-    },
-  },
-  emits: ['delete-restaurant'],
-  computed: {
-    statusColor() {
-      switch (this.restaurant.status) {
-        case 'Want to Try':
-          return 'is-warning'
-        case 'Recommended':
-          return 'is-success'
-        case 'Do Not Recommend':
-          return 'is-danger'
-        default:
-          return ''
-      }
-    },
-  },
-  methods: {
+<script setup lang="ts">
+import type { ref, computed } from 'vue';
+import type { Restaurant } from '@/types'
+
+const props = defineProps<{
+  restaurant: Restaurant;
+}>()
+
+
+
+const emits = defineEmits<{
+  (e: 'delete-restaurant', restaurant: Restaurant): void
+}>()
+
+const statusColor = computed(() => {
+  switch (props.restaurant.status) {
+    case 'Want to Try':
+      return 'is-warning'
+    case 'Recommended':
+      return 'is-success'
+    case 'Do Not Recommend':
+      return 'is-danger'
+    default:
+      return ''
+  }
+}
     deleteRestaurant() {
-      this.$emit('delete-restaurant', this.restaurant)
-    },
-  },
+  this.$emit('delete-restaurant', this.restaurant)
 }
 </script>
 

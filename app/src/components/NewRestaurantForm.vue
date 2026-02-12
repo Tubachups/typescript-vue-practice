@@ -1,7 +1,9 @@
-<script>
+<script lang="ts">
 import { v4 as uuidv4 } from 'uuid'
+import { restaurantStatusList } from '@/constants';
+import { defineComponent } from 'vue'
 
-export default {
+export default defineComponent({
   emits: ['add-new-restaurant', 'cancel-new-restaurant'],
   data: () => ({
     newRestaurant: {
@@ -11,8 +13,9 @@ export default {
       website: '',
       status: 'Want to Try',
     },
+    restaurantStatusList,
   }),
-}
+})
 </script>
 
 <template>

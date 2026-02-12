@@ -1,31 +1,31 @@
-<script>
-export default {
-  props: {
-    dish: {
-      type: Object,
-      required: true,
-    },
-  },
-  emits: ['delete-dish'],
-  computed: {
-    statusColor() {
-      switch (this.dish.status) {
-        case 'Want to Try':
-          return 'is-warning'
-        case 'Recommended':
-          return 'is-success'
-        case 'Do Not Recommend':
-          return 'is-danger'
-        default:
-          return ''
-      }
-    },
-  },
-  methods: {
-    deleteDish() {
-      this.$emit('delete-dish', this.dish)
-    },
-  },
+<script setup lang="ts">
+import { ref, computed } from 'vue';
+import type { Dish } from '@/types'
+
+const props = defineProps<{
+  dish: Dish;
+}>()
+
+
+const emits = defineEmits<{
+  (e: 'delete-dish', dish: Dish): void
+}>()
+
+const statusColor = computed(() => {
+  switch (props.dish.status) {
+    case 'Want to Try':
+      return 'is-warning'
+    case 'Recommended':
+      return 'is-success'
+    case 'Do Not Recommend':
+      return 'is-danger'
+    default:
+      return ''
+  }
+}
+  }
+deleteDish() {
+  this.$emit('delete-dish', this.dish)
 }
 </script>
 

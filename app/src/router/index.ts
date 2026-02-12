@@ -1,5 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomePage from '../views/HomePage.vue'
+import DishesPage from '../views/DishesPage.vue'
+import RestaurantsPage from '../views/RestaurantsPage.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -12,12 +14,12 @@ const router = createRouter({
     {
       path: '/dishes',
       name: 'dishes',
-      component: () => import('../views/DishesPage.vue'),
+      component: DishesPage
     },
     {
       path: '/restaurants',
       name: 'restaurants',
-      component: () => import('../views/RestaurantsPage.vue'),
+      component: RestaurantsPage,
     }
   ]
 })
